@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f0f2f5;
+}
+
+.navbar{
+background:#1877f2;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:bold;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+.container{
+width:60%;
+margin:25px auto;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+margin-bottom:15px;
+}
+
+.time{
+font-size:13px;
+color:gray;
+margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Mini Social</div>
+
+<div class="menu">
+<a href="/">Home</a>
+<a href="/profile/{{request.user.id}}/">Profile</a>
+<a href="/suggestions/">Friends</a>
+<a href="/logout/">Logout</a>
+</div>
+</div>
+
+<div class="container">
+
+<h2 style="margin-bottom:20px;">Notifications</h2>
+
+{% for note in notes %}
+<div class="box">
+{{note.message}}
+<div class="time">{{note.created_at}}</div>
+</div>
+{% empty %}
+<div class="box">
+No notifications yet.
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

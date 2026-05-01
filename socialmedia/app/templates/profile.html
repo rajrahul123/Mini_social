@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{user_profile.username}} Profile</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#fafafa;
+}
+
+/* Navbar */
+.navbar{
+width:100%;
+height:65px;
+background:white;
+border-bottom:1px solid #ddd;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+font-family:cursive;
+}
+
+.nav-links a{
+margin-left:20px;
+text-decoration:none;
+color:#111;
+font-weight:bold;
+}
+
+/* Main */
+.container{
+width:75%;
+margin:40px auto;
+}
+
+/* Profile Header */
+.profile-header{
+display:flex;
+gap:70px;
+align-items:center;
+padding-bottom:35px;
+border-bottom:1px solid #ddd;
+}
+
+.profile-pic img{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #ff0066;
+padding:3px;
+}
+
+.default-pic{
+width:170px;
+height:170px;
+border-radius:50%;
+background:#ddd;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+color:#555;
+}
+
+.profile-info{
+flex:1;
+}
+
+.top-row{
+display:flex;
+align-items:center;
+gap:20px;
+margin-bottom:20px;
+}
+
+.username{
+font-size:30px;
+font-weight:300;
+}
+
+.btn{
+padding:8px 18px;
+background:#0095f6;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+.stats{
+display:flex;
+gap:35px;
+margin-bottom:20px;
+font-size:18px;
+}
+
+.bio{
+font-size:16px;
+color:#333;
+line-height:1.5;
+}
+
+/* Posts Section */
+.posts-title{
+text-align:center;
+margin:30px 0 20px;
+font-size:20px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.posts-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.post-card{
+background:white;
+border:1px solid #ddd;
+min-height:220px;
+padding:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+/* Mobile */
+@media(max-width:900px){
+
+.container{
+width:95%;
+}
+
+.profile-header{
+flex-direction:column;
+text-align:center;
+gap:25px;
+}
+
+.top-row{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.stats{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.posts-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.posts-grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+
+<div class="logo">MiniSocial</div>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="/profile/{{request.user.id}}/">Profile</a>
+<a href="/notifications/">Notifications</a>
+<a href="/suggestions/">Friends</a>
+<a href="/logout/">Logout</a>
+</div>
+
+</div>
+
+<!-- Main -->
+<div class="container">
+
+<!-- Profile Header -->
+<div class="profile-header">
+
+<div class="profile-pic">
+
+{% if profile.profile_pic %}
+<img src="{{profile.profile_pic.url}}">
+{% else %}
+<div class="default-pic">
+👤
+</div>
+{% endif %}
+
+</div>
+
+<div class="profile-info">
+
+<div class="top-row">
+<div class="username">{{user_profile.username}}</div>
+
+{% if request.user.id == user_profile.id %}
+<a href="/edit-profile/" class="btn">Edit Profile</a>
+{% else %}
+<a href="/follow/{{user_profile.id}}/" class="btn">Follow</a>
+{% endif %}
+</div>
+
+<div class="stats">
+<div><b>{{posts.count}}</b> posts</div>
+<div><b>{{followers}}</b> followers</div>
+<div><b>{{following}}</b> following</div>
+</div>
+
+<div class="bio">
+{{profile.bio|default:"Welcome to my profile."}}
+</div>
+
+</div>
+
+</div>
+
+<!-- Posts -->
+<div class="posts-title">POSTS</div>
+
+<div class="posts-grid">
+
+{% for post in posts %}
+<div class="post-card">
+{{post.content}}
+</div>
+{% empty %}
+<div class="post-card">
+No posts yet.
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>
